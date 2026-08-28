@@ -1,0 +1,371 @@
+<style>
+  .gp-wrap {
+    --deep: #156064;
+    --teal: #00c49a;
+    --yellow: #f8e16c;
+    --peach: #ffc2b4;
+    --coral: #fb8f67;
+    box-sizing: border-box;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 42px 36px;
+    box-shadow: 0 24px 60px rgba(21,96,100,0.25);
+    position: relative;
+    overflow: hidden;
+    font-family: Georgia, 'Iowan Old Style', serif;
+  }
+
+  .gp-wrap *, .gp-wrap *::before, .gp-wrap *::after { box-sizing: border-box; }
+
+  .gp-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--teal), var(--yellow), var(--peach), var(--coral));
+  }
+
+  .gp-eyebrow {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--coral);
+    margin: 10px 0 6px;
+  }
+
+  .gp-wrap h1 { font-size: 26px; line-height: 1.3; color: var(--deep); margin: 0 0 8px; }
+
+  .gp-subtitle {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    color: #6b7a7a;
+    margin: 0 0 30px;
+  }
+
+  .gp-question { margin-bottom: 34px; }
+
+  .gp-q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #ffffff;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 10px;
+  }
+
+  .gp-q-header { display: flex; align-items: center; margin-bottom: 14px; }
+  .gp-q-title { font-size: 17px; color: var(--deep); font-weight: 700; }
+
+  .gp-q-instructions {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14.5px;
+    color: #3f5555;
+    line-height: 1.55;
+    margin: 0 0 16px 38px;
+  }
+
+  .gp-pair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin-left: 38px;
+  }
+
+  .gp-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fbfaf6;
+    border: 1.5px solid #ece6d8;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .gp-genotype {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    color: var(--deep);
+    font-size: 15px;
+    min-width: 46px;
+  }
+
+  /* --- CSS-only radio pill picker (no JavaScript) --- */
+  .gp-opts { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+
+  .gp-opts input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .gp-opts label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--deep);
+    background: #ffffff;
+    border: 2px solid #ece6d8;
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .gp-opts label:hover { border-color: var(--teal); }
+
+  /* When the CORRECT option is checked: green */
+  .gp-opts input.gp-correct:checked + label {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+  }
+  .gp-opts input.gp-correct:checked + label::after { content: "  ✓"; }
+
+  /* When a WRONG option is checked: coral/red */
+  .gp-opts input.gp-wrong:checked + label {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: #ffffff;
+  }
+  .gp-opts input.gp-wrong:checked + label::after { content: "  ✗"; }
+
+  .gp-trait-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13.5px;
+    color: #3f5555;
+    background: var(--yellow);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .gp-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+
+  .gp-helper-note {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: #9aa8a8;
+    margin: 4px 0 0 38px;
+    font-style: italic;
+  }
+
+  .gp-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #ece6d8;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: #9aa8a8;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .gp-pair-grid, .gp-two-col { grid-template-columns: 1fr; }
+    .gp-wrap { padding: 28px 22px; }
+  }
+</style>
+
+<div class="gp-wrap">
+  <div class="gp-eyebrow">Interactive Worksheet · CSS Only</div>
+  <h1>Genetics Practice Problems</h1>
+  <p class="gp-subtitle">Tap an answer — it turns green if correct, coral if not. No submit button needed.</p>
+
+  <!-- Question 1 -->
+  <div class="gp-question">
+    <div class="gp-q-header">
+      <span class="gp-q-number">1</span>
+      <span class="gp-q-title">Heterozygous or Homozygous?</span>
+    </div>
+    <p class="gp-q-instructions">For each genotype below, tap whether it is heterozygous (He) or homozygous (Ho).</p>
+    <div class="gp-pair-grid">
+
+      <div class="gp-row">
+        <span class="gp-genotype">AA</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-aa" id="q1-aa-he" class="gp-wrong"><label for="q1-aa-he">He</label>
+          <input type="radio" name="q1-aa" id="q1-aa-ho" class="gp-correct"><label for="q1-aa-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">Ee</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-ee" id="q1-ee-he" class="gp-correct"><label for="q1-ee-he">He</label>
+          <input type="radio" name="q1-ee" id="q1-ee-ho" class="gp-wrong"><label for="q1-ee-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">Bb</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-bb" id="q1-bb-he" class="gp-correct"><label for="q1-bb-he">He</label>
+          <input type="radio" name="q1-bb" id="q1-bb-ho" class="gp-wrong"><label for="q1-bb-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">ff</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-ff" id="q1-ff-he" class="gp-wrong"><label for="q1-ff-he">He</label>
+          <input type="radio" name="q1-ff" id="q1-ff-ho" class="gp-correct"><label for="q1-ff-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">Cc</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-cc" id="q1-cc-he" class="gp-correct"><label for="q1-cc-he">He</label>
+          <input type="radio" name="q1-cc" id="q1-cc-ho" class="gp-wrong"><label for="q1-cc-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">GG</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-gg" id="q1-gg-he" class="gp-wrong"><label for="q1-gg-he">He</label>
+          <input type="radio" name="q1-gg" id="q1-gg-ho" class="gp-correct"><label for="q1-gg-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">Dd</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-dd" id="q1-dd-he" class="gp-correct"><label for="q1-dd-he">He</label>
+          <input type="radio" name="q1-dd" id="q1-dd-ho" class="gp-wrong"><label for="q1-dd-ho">Ho</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype">HH</span>
+        <div class="gp-opts">
+          <input type="radio" name="q1-hh" id="q1-hh-he" class="gp-wrong"><label for="q1-hh-he">He</label>
+          <input type="radio" name="q1-hh" id="q1-hh-ho" class="gp-correct"><label for="q1-hh-ho">Ho</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Question 2 -->
+  <div class="gp-question">
+    <div class="gp-q-header">
+      <span class="gp-q-number">2</span>
+      <span class="gp-q-title">Genotype to Phenotype</span>
+    </div>
+    <p class="gp-q-instructions">Tap the correct phenotype for each genotype.</p>
+
+    <div class="gp-two-col">
+      <div>
+        <div class="gp-trait-label">Purple (P) dominant to white (p)</div>
+
+        <div class="gp-row" style="margin-bottom:10px;">
+          <span class="gp-genotype">PP</span>
+          <div class="gp-opts">
+            <input type="radio" name="q2-pp1" id="q2-pp1-purple" class="gp-correct"><label for="q2-pp1-purple">Purple</label>
+            <input type="radio" name="q2-pp1" id="q2-pp1-white" class="gp-wrong"><label for="q2-pp1-white">White</label>
+          </div>
+        </div>
+
+        <div class="gp-row" style="margin-bottom:10px;">
+          <span class="gp-genotype">Pp</span>
+          <div class="gp-opts">
+            <input type="radio" name="q2-pp2" id="q2-pp2-purple" class="gp-correct"><label for="q2-pp2-purple">Purple</label>
+            <input type="radio" name="q2-pp2" id="q2-pp2-white" class="gp-wrong"><label for="q2-pp2-white">White</label>
+          </div>
+        </div>
+
+        <div class="gp-row" style="margin-bottom:10px;">
+          <span class="gp-genotype">pp</span>
+          <div class="gp-opts">
+            <input type="radio" name="q2-pp3" id="q2-pp3-purple" class="gp-wrong"><label for="q2-pp3-purple">Purple</label>
+            <input type="radio" name="q2-pp3" id="q2-pp3-white" class="gp-correct"><label for="q2-pp3-white">White</label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gp-trait-label">Brown (B) dominant to blue (b)</div>
+
+        <div class="gp-row" style="margin-bottom:10px;">
+          <span class="gp-genotype">BB</span>
+          <div class="gp-opts">
+            <input type="radio" name="q2-bb1" id="q2-bb1-brown" class="gp-correct"><label for="q2-bb1-brown">Brown</label>
+            <input type="radio" name="q2-bb1" id="q2-bb1-blue" class="gp-wrong"><label for="q2-bb1-blue">Blue</label>
+          </div>
+        </div>
+
+        <div class="gp-row" style="margin-bottom:10px;">
+          <span class="gp-genotype">Bb</span>
+          <div class="gp-opts">
+            <input type="radio" name="q2-bb2" id="q2-bb2-brown" class="gp-correct"><label for="q2-bb2-brown">Brown</label>
+            <input type="radio" name="q2-bb2" id="q2-bb2-blue" class="gp-wrong"><label for="q2-bb2-blue">Blue</label>
+          </div>
+        </div>
+
+        <div class="gp-row" style="margin-bottom:10px;">
+          <span class="gp-genotype">bb</span>
+          <div class="gp-opts">
+            <input type="radio" name="q2-bb3" id="q2-bb3-brown" class="gp-wrong"><label for="q2-bb3-brown">Brown</label>
+            <input type="radio" name="q2-bb3" id="q2-bb3-blue" class="gp-correct"><label for="q2-bb3-blue">Blue</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question 3 -->
+  <div class="gp-question">
+    <div class="gp-q-header">
+      <span class="gp-q-number">3</span>
+      <span class="gp-q-title">Phenotype to Genotype</span>
+    </div>
+    <p class="gp-q-instructions">Capital S = spikes (dominant); lowercase s = plain tail (recessive). Tap a genotype that could produce each phenotype.</p>
+
+    <div style="margin-left:38px; display:flex; flex-direction:column; gap:10px;">
+      <div class="gp-row">
+        <span class="gp-genotype" style="min-width:60px;">Spikes</span>
+        <div class="gp-opts">
+          <input type="radio" name="q3-a" id="q3-a-ss" class="gp-correct"><label for="q3-a-ss">SS</label>
+          <input type="radio" name="q3-a" id="q3-a-ss2" class="gp-correct"><label for="q3-a-ss2">Ss</label>
+          <input type="radio" name="q3-a" id="q3-a-ssl" class="gp-wrong"><label for="q3-a-ssl">ss</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype" style="min-width:60px;">Spikes</span>
+        <div class="gp-opts">
+          <input type="radio" name="q3-b" id="q3-b-ss" class="gp-correct"><label for="q3-b-ss">SS</label>
+          <input type="radio" name="q3-b" id="q3-b-ss2" class="gp-correct"><label for="q3-b-ss2">Ss</label>
+          <input type="radio" name="q3-b" id="q3-b-ssl" class="gp-wrong"><label for="q3-b-ssl">ss</label>
+        </div>
+      </div>
+
+      <div class="gp-row">
+        <span class="gp-genotype" style="min-width:60px;">Plain</span>
+        <div class="gp-opts">
+          <input type="radio" name="q3-c" id="q3-c-ss" class="gp-wrong"><label for="q3-c-ss">SS</label>
+          <input type="radio" name="q3-c" id="q3-c-ss2" class="gp-wrong"><label for="q3-c-ss2">Ss</label>
+          <input type="radio" name="q3-c" id="q3-c-ssl" class="gp-correct"><label for="q3-c-ssl">ss</label>
+        </div>
+      </div>
+    </div>
+    <p class="gp-helper-note">Note: for "spikes," either SS or Ss will show as correct.</p>
+  </div>
+
+  <div class="gp-footer">Genetics Practice Problems</div>
+</div>
